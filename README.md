@@ -146,7 +146,3 @@ The README serves as the central index for runbook ownership, review tracking, a
 
 ---
 
-**Project:** SRE Bootcamp – D7 Runbook Library  
-**Repository:** Runbook-Repo  
-**Review Scope:** Days 2–9  
-**Alert Inventory Source:** alerts_week.csv
