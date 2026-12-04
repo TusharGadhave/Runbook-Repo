@@ -176,31 +176,7 @@ Ownership information is based on `escalation_contacts.csv`.
 
 ---
 
-## 7. Bootcamp Assignment Sign-off Summary
-
-Based on the bootcamp sign-off screenshot dated 4 December 2026:
-
-| Bootcamp Day | Assignment Status |
-|---|---|
-| Day 1 | Approved |
-| Day 2 | Approved |
-| Day 3 | Approved |
-| Day 4 | Approved |
-| Day 5 | Approved |
-| Day 6 | Approved |
-| Day 7 | Approved |
-| Day 8 | Approved |
-| Day 9 | Approved |
-| Day 10 | pending |
-
-**Summary:**
-
-- Days 1–9 are approved at assignment level.
-- Day 10 is marked for Pending.
-
----
-
-## 8. Review Status Definitions
+## 7. Review Status Definitions
 
 | Status | Meaning |
 |---|---|
@@ -211,7 +187,7 @@ Based on the bootcamp sign-off screenshot dated 4 December 2026:
 
 ---
 
-## 9. Supporting Reference Documents
+## 8. Supporting Reference Documents
 
 The following supporting documents are maintained separately from operational runbooks.
 
@@ -224,7 +200,7 @@ The following supporting documents are maintained separately from operational ru
 
 ---
 
-## 10. Repository Maintenance
+## 9. Repository Maintenance
 
 The following maintenance activities should be followed:
 
