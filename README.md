@@ -1,148 +1,244 @@
-
-# SRE Runbook Library (Days 2–9)
+# SRE Runbook Library
 
 ## 1. Overview
 
-This repository contains a centralized collection of SRE runbooks and operational reference documents created during Days 2–9 of the SRE Bootcamp.
+This repository consolidates SRE runbooks and supporting documents from Bootcamp Days 2–9.
 
-The purpose of this repository is to provide a single location for troubleshooting procedures, incident investigation steps, operational commands, and recovery guidance.
+The purpose of this repository is to:
 
-This library also maintains an alert-to-runbook index to help engineers quickly identify the appropriate troubleshooting documentation.
+- Maintain a central collection of operational runbooks.
+- Map alertnames to their corresponding runbooks.
+- Identify alerts that do not have completed runbooks.
+- Record the responsible owner for each alert.
+- Track author, source day, and review status.
+- Calculate runbook coverage by alertname and alert volume.
+
+**Important:** Files in `missing-runbooks/` are empty Markdown placeholders. They are not completed operational runbooks and are not counted as covered alerts.
+
+---
 
 ## 2. Repository Structure
 
 ```text
-Runbook-Repo/
+Runbook Collection/
 │
 ├── README.md
 │
-├── A host that can't resolve names.pdf
-├── Day 5- Alert Inventory (D1) from real data.pdf
-├── Day4-Alert Quality Analysis.pdf
-├── Day6-Runbook for systemd Unit Failed.pdf
-├── Day9_Runbook_Jobs_Stuck_in_PEND (1).pdf
-├── GitLab runner offline.pdf
-├── LSF_Read_Only_Command_Cheat_Sheet (1).pdf
-├── RUNBOOK.docx.pdf
-├── Runbook_ LSF host unavail.pdf
-├── Sunil.DAY6.pdf
-└── Sunil.Day7.pdf
+├── runbooks/
+│   ├── FilesystemFull.pdf
+│   ├── GitLabRunnerOffline.pdf
+│   ├── InstanceDown.pdf
+│   ├── JenkinsAgentOffline.pdf
+│   ├── LSFHostUnavail.pdf
+│   ├── LSFPendingJobsHigh.pdf
+│   └── SystemdUnitFailed.pdf
+│
+├── missing-runbooks/
+│   ├── HighLoad.md
+│   ├── LSFHostClosedFull.md
+│   ├── MemoryPressure.md
+│   ├── LicenseDenialsHigh.md
+│   ├── JenkinsDiskLow.md
+│   ├── NFSServerSlow.md
+│   ├── JenkinsQueueBacklog.md
+│   ├── NodeClockSkew.md
+│   ├── TLSCertExpiringSoon.md
+│   ├── LSFMbatchdRestart.md
+│   ├── LicenseServerDown.md
+│   └── GitLabBackupFailed.md
+│
+└── reference/
+    ├── Day 5- Alert Inventory (D1) from real data.pdf
+    ├── Day4-Alert Quality Analysis.pdf
+    ├── LSF_Read_Only_Command_Cheat_Sheet (1).pdf
+    └── Git Error Catalog
 ```
-
-## 3. Runbook Index
-
-The following table maps alert names from `alerts_week.csv` to their corresponding runbooks.
-
-| Alert Name | Runbook / Document | Owner | Review Status |
-|---|---|---|---|
-| FilesystemFull | Pending identification | Linux/SRE Team | Pending Verification |
-| LSFHostClosedFull | Pending identification | HPC Team | Pending Verification |
-| GitLabRunnerOffline | GitLab runner offline.pdf | DevOps Team | Pending Review |
-| JenkinsAgentOffline | Pending identification | DevOps Team | Pending Verification |
-| LSFHostUnavail | Runbook_ LSF host unavail.pdf | HPC Team | Pending Review |
-| LSFPendingJobsHigh | Day9_Runbook_Jobs_Stuck_in_PEND (1).pdf | HPC Team | Pending Review |
-| FilesystemAlmostFull | Pending identification | Linux/SRE Team | Pending Verification |
-| JenkinsDiskLow | Pending identification | DevOps Team | Pending Verification |
-| NFSServerSlow | Pending identification | Linux/Storage Team | Pending Verification |
-| HighLoad | Pending identification | Linux/SRE Team | Pending Verification |
-| MemoryPressure | Pending identification | Linux/SRE Team | Pending Verification |
-| JenkinsQueueBacklog | Pending identification | DevOps Team | Pending Verification |
-| InstanceDown | Pending identification | Cloud/Infrastructure Team | Pending Verification |
-| NodeClockSkew | Pending identification | Linux/SRE Team | Pending Verification |
-| LicenseDenialsHigh | Pending identification | License/EDA Team | Pending Verification |
-| TLSCertExpiringSoon | Pending identification | DevOps/Security Team | Pending Verification |
-| SystemdUnitFailed | Day6-Runbook for systemd Unit Failed.pdf | Linux/SRE Team | Pending Review |
-| LSFMbatchdRestart | Pending identification | HPC Team | Pending Verification |
-| LicenseServerDown | Pending identification | License/EDA Team | Pending Verification |
-| GitLabBackupFailed | Pending identification | DevOps Team | Pending Verification |
-
-**Note:** Owner entries are proposed team responsibilities and should be confirmed. Pending Verification means the available document filenames have not yet established a matching runbook.
-
-## 4. Existing Runbook Documents
-
-The following runbook documents have been identified in the repository:
-
-| Document | Description |
-|---|---|
-| A host that can't resolve names.pdf | Host DNS resolution troubleshooting |
-| Day6-Runbook for systemd Unit Failed.pdf | Troubleshooting failed systemd services |
-| Day9_Runbook_Jobs_Stuck_in_PEND (1).pdf | Troubleshooting LSF jobs stuck in PEND |
-| GitLab runner offline.pdf | GitLab Runner connectivity and availability |
-| Runbook_ LSF host unavail.pdf | Troubleshooting unavailable LSF hosts |
-
-Additional documents requiring content review:
-
-- RUNBOOK.docx.pdf
-- Sunil.DAY6.pdf
-- Sunil.Day7.pdf
-
-## 5. Runbook Review Status
-
-The following statuses are used:
-
-- **Reviewed:** Runbook content has been checked and approved.
-- **Pending Review:** A potential matching document has been identified, but its content and operational accuracy still need review.
-- **Pending Verification:** No matching runbook has yet been confirmed.
-- **Missing:** No corresponding runbook exists after checking all available documents.
-
-## 6. Alerts Requiring Further Verification
-
-The following alerts require additional document inspection before they can be classified as missing:
-
-1. FilesystemFull
-2. LSFHostClosedFull
-3. JenkinsAgentOffline
-4. FilesystemAlmostFull
-5. JenkinsDiskLow
-6. NFSServerSlow
-7. HighLoad
-8. MemoryPressure
-9. JenkinsQueueBacklog
-10. InstanceDown
-11. NodeClockSkew
-12. LicenseDenialsHigh
-13. TLSCertExpiringSoon
-14. LSFMbatchdRestart
-15. LicenseServerDown
-16. GitLabBackupFailed
-
-These alerts will be marked as Missing only after all existing documents have been checked.
-
-## 7. Coverage Summary
-
-| Metric | Count |
-|---|---:|
-| Total unique alert names | 20 |
-| Potential runbook mappings identified | 4 |
-| Alerts requiring further verification | 16 |
-| Confirmed missing runbooks | Not yet determined |
-
-**Preliminary filename-based mapping coverage:**
-
-4 / 20 × 100 = 20%
-
-This is a preliminary figure, not the final verified runbook coverage.
-
-Final coverage will be calculated after inspecting all documents and confirming the alert-to-runbook mappings.
-
-## 8. Review and Maintenance
-
-To maintain this repository:
-
-1. Add new runbooks whenever a new alert troubleshooting procedure is created.
-2. Update the README index whenever a runbook is added or modified.
-3. Assign an owner to every runbook.
-4. Review troubleshooting steps for accuracy.
-5. Update the review status after validation.
-6. Identify alerts without runbooks and prioritize documentation for them.
-
-## 9. Conclusion
-
-This repository provides a centralized location for SRE operational runbooks and reference documents.
-
-The alert inventory contains 20 unique alert names. Four potential runbook mappings have been identified from the available filenames, while the remaining alerts require further verification.
-
-The README serves as the central index for runbook ownership, review tracking, and alert coverage.
 
 ---
 
+## 3. Alertname-to-Runbook Index
+
+The following index maps all 20 alertnames from `alerts_week.csv` to their corresponding runbooks or missing-runbook placeholders.
+
+| Alertname | Runbook | Owner | Author | Source Day | Review Status |
+|---|---|---|---|---|---|
+| FilesystemFull | [FilesystemFull.pdf](runbooks/FilesystemFull.pdf) | IT ops | Atharv | Day 6 | Approved |
+| FilesystemAlmostFull | [FilesystemFull.pdf](runbooks/FilesystemFull.pdf) | IT ops | Atharv | Day 6 | Approved |
+| GitLabRunnerOffline | [GitLabRunnerOffline.pdf](runbooks/GitLabRunnerOffline.pdf) | DevInfra | Raviraj | Day & | Approved |
+| JenkinsAgentOffline | [JenkinsAgentOffline.pdf](runbooks/JenkinsAgentOffline.pdf) | DevInfra | Tushar | day 7 | Approved |
+| LSFHostUnavail | [LSFHostUnavail.pdf](runbooks/LSFHostUnavail.pdf) | HPC on-call | Raviraj | Day 9 | Approved |
+| LSFPendingJobsHigh | [LSFPendingJobsHigh.pdf](runbooks/LSFPendingJobsHigh.pdf) | HPC on-call | Tushar | Day 9 | Approved |
+| InstanceDown | [InstanceDown.pdf](runbooks/InstanceDown.pdf) | IT ops | Sunil | Day 6 | Approved |
+| SystemdUnitFailed | [SystemdUnitFailed.pdf](runbooks/SystemdUnitFailed.pdf) | IT ops | Disha | Day 6 | Approved |
+| HighLoad | [HighLoad.md](missing-runbooks/HighLoad.md) | IT ops | X | NA | Missing |
+| LSFHostClosedFull | [LSFHostClosedFull.md](missing-runbooks/LSFHostClosedFull.md) | HPC on-call | X | NA | Missing |
+| MemoryPressure | [MemoryPressure.md](missing-runbooks/MemoryPressure.md) | IT ops | X | NA | Missing |
+| LicenseDenialsHigh | [LicenseDenialsHigh.md](missing-runbooks/LicenseDenialsHigh.md) | EDA tools owner | X | To NA | Missing |
+| JenkinsDiskLow | [JenkinsDiskLow.md](missing-runbooks/JenkinsDiskLow.md) | DevInfra | X | NA | Missing |
+| NFSServerSlow | [NFSServerSlow.md](missing-runbooks/NFSServerSlow.md) | Storage owner | X | NA | Missing |
+| JenkinsQueueBacklog | [JenkinsQueueBacklog.md](missing-runbooks/JenkinsQueueBacklog.md) | DevInfra | X | NA | Missing |
+| NodeClockSkew | [NodeClockSkew.md](missing-runbooks/NodeClockSkew.md) | IT ops | X | NA | Missing |
+| TLSCertExpiringSoon | [TLSCertExpiringSoon.md](missing-runbooks/TLSCertExpiringSoon.md) | Certificate owner  | X | NA | Missing |
+| LSFMbatchdRestart | [LSFMbatchdRestart.md](missing-runbooks/LSFMbatchdRestart.md) | HPC on-call | X | NA | Missing |
+| LicenseServerDown | [LicenseServerDown.md](missing-runbooks/LicenseServerDown.md) | EDA tools owner | X | NA | Missing |
+| GitLabBackupFailed | [GitLabBackupFailed.md](missing-runbooks/GitLabBackupFailed.md) | DevInfra | X | NA | Missing |
+
+**Notes:**
+
+- `FilesystemFull.pdf` is mapped to both `FilesystemFull` and `FilesystemAlmostFull`.
+- The author field is currently set to `X` and will be updated with the actual author.
+- Source days marked `To confirm` must be checked against the original documents.
+- Review status refers to individual runbook review, not just bootcamp assignment approval.
+- Owner assignments are based on the system ownership information in `escalation_contacts.csv`. Filesystem and certificate ownership should be confirmed against the affected system.
+
+---
+
+## 4. Runbook Coverage Summary
+
+Based on the reviewer-provided alert inventory and coverage figures:
+
+| Metric | Result |
+|---|---:|
+| Total unique alertnames | 20 |
+| Alertnames with existing runbooks | 8 |
+| Alertnames without completed runbooks | 12 |
+| Alertname coverage | 40% |
+| Total alert events | 358 |
+| Alert events covered by existing runbooks | 157 |
+| Alert events without runbook coverage | 201 |
+| Alert-volume coverage | 44% |
+
+### Coverage Calculations
+
+**Alertname Coverage**
+
+8 / 20 × 100 = 40%
+
+**Alert-Volume Coverage**
+
+157 / 358 × 100 = 43.85%
+
+Rounded coverage = 44%
+
+### Coverage Status
+
+- Existing runbook coverage: 8 of 20 alertnames.
+- Missing runbook coverage: 12 of 20 alertnames.
+- Current alertname coverage: 40%.
+- Current alert-volume coverage: 44%.
+
+---
+
+## 5. Alertnames Without Completed Runbooks
+
+The following 12 alertnames do not currently have completed operational runbooks.
+
+Empty Markdown placeholder files have been created under `missing-runbooks/` to track these gaps.
+
+| Alertname | Alert Count | File | Status |
+|---|---:|---|---|
+| HighLoad | 71 | [HighLoad.md](missing-runbooks/HighLoad.md) | Missing |
+| LSFHostClosedFull | 36 | [LSFHostClosedFull.md](missing-runbooks/LSFHostClosedFull.md) | Missing |
+| MemoryPressure | 25 | [MemoryPressure.md](missing-runbooks/MemoryPressure.md) | Missing |
+| LicenseDenialsHigh | 17 | [LicenseDenialsHigh.md](missing-runbooks/LicenseDenialsHigh.md) | Missing |
+| JenkinsDiskLow | Not individually extracted | [JenkinsDiskLow.md](missing-runbooks/JenkinsDiskLow.md) | Missing |
+| NFSServerSlow | Not individually extracted | [NFSServerSlow.md](missing-runbooks/NFSServerSlow.md) | Missing |
+| JenkinsQueueBacklog | Not individually extracted | [JenkinsQueueBacklog.md](missing-runbooks/JenkinsQueueBacklog.md) | Missing |
+| NodeClockSkew | Not individually extracted | [NodeClockSkew.md](missing-runbooks/NodeClockSkew.md) | Missing |
+| TLSCertExpiringSoon | Not individually extracted | [TLSCertExpiringSoon.md](missing-runbooks/TLSCertExpiringSoon.md) | Missing |
+| LSFMbatchdRestart | Not individually extracted | [LSFMbatchdRestart.md](missing-runbooks/LSFMbatchdRestart.md) | Missing |
+| LicenseServerDown | Not individually extracted | [LicenseServerDown.md](missing-runbooks/LicenseServerDown.md) | Missing |
+| GitLabBackupFailed | Not individually extracted | [GitLabBackupFailed.md](missing-runbooks/GitLabBackupFailed.md) | Missing |
+
+The first four missing alertnames account for 149 events.
+
+The remaining eight missing alertnames account for 52 events combined.
+
+Individual counts for those eight alerts must be verified against `alerts_week.csv`.
+
+**Important:** Placeholder files do not count as completed runbooks. Coverage will increase only after operational instructions are added and reviewed.
+
+---
+
+## 6. Escalation Ownership and Contact Information
+
+Ownership information is based on `escalation_contacts.csv`.
+
+| System | Owner Role | Contact Route | Support Hours |
+|---|---|---|---|
+| LSF cluster | HPC on-call | @hpc-oncall in Slack, then phone bridge | 24x7 |
+| NFS file servers | Storage owner | @storage-oncall, ticket queue STOR | 24x7 for SEV1/2 |
+| Licence servers | EDA tools owner | @eda-tools, ticket queue EDA | US business hours; SEV1 phone |
+| GitLab | DevInfra | @devinfra, ticket queue DEVINF | US business hours |
+| Jenkins | DevInfra | @devinfra | US business hours |
+| Monitoring stack | IT ops | @it-ops | 24x7 |
+| Build hosts (OS) | IT ops | @it-ops | 24x7 |
+
+---
+
+## 7. Bootcamp Assignment Sign-off Summary
+
+Based on the bootcamp sign-off screenshot dated 4 December 2026:
+
+| Bootcamp Day | Assignment Status |
+|---|---|
+| Day 1 | Approved |
+| Day 2 | Approved |
+| Day 3 | Approved |
+| Day 4 | Approved |
+| Day 5 | Approved |
+| Day 6 | Approved |
+| Day 7 | Approved |
+| Day 8 | Approved |
+| Day 9 | Approved |
+| Day 10 | pending |
+
+**Summary:**
+
+- Days 1–9 are approved at assignment level.
+- Day 10 is marked for Pending.
+
+---
+
+## 8. Review Status Definitions
+
+| Status | Meaning |
+|---|---|
+| Approved | Individual runbook explicitly approved by the reviewer |
+| Sent back | Individual runbook returned for correction |
+| Missing | No completed runbook is currently available |
+| Placeholder | Empty Markdown file created to track a missing runbook |
+
+---
+
+## 9. Supporting Reference Documents
+
+The following supporting documents are maintained separately from operational runbooks.
+
+| Document | Purpose |
+|---|---|
+| Day 5 - Alert Inventory | Alert inventory reference |
+| Day 4 - Alert Quality Analysis | Alert quality analysis reference |
+| LSF Read-Only Command Cheat Sheet | LSF command reference |
+| Git Error Catalog | Git troubleshooting reference |
+
+---
+
+## 10. Repository Maintenance
+
+The following maintenance activities should be followed:
+
+1. Add a new runbook when an alert requires operational instructions.
+2. Use the alertname as the runbook filename.
+3. Update the alertname-to-runbook index whenever a runbook is added or renamed.
+4. Record the actual author and source bootcamp day.
+5. Update individual review status after reviewer feedback.
+6. Replace missing-runbook placeholders with completed operational runbooks.
+7. Verify escalation ownership and contact information periodically.
+8. Recalculate alertname and alert-volume coverage whenever runbook coverage changes.
+9. Keep supporting documents separate from operational runbooks.
+
+---
+
+
+**End of README**
