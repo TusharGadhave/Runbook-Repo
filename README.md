@@ -137,10 +137,10 @@ Empty Markdown placeholder files have been created under `missing-runbooks/` to 
 
 | Alertname | Alert Count | File | Status |
 |---|---:|---|---|
-| HighLoad | 71 | [HighLoad.md](missing-runbooks/HighLoad.md) | Missing |
-| LSFHostClosedFull | 36 | [LSFHostClosedFull.md](missing-runbooks/LSFHostClosedFull.md) | Missing |
-| MemoryPressure | 25 | [MemoryPressure.md](missing-runbooks/MemoryPressure.md) | Missing |
-| LicenseDenialsHigh | 17 | [LicenseDenialsHigh.md](missing-runbooks/LicenseDenialsHigh.md) | Missing |
+| HighLoad | 71 | [HighLoad.md](missing-runbooks/HighLoad.md) | Likely Operation |
+| LSFHostClosedFull | 36 | [LSFHostClosedFull.md](missing-runbooks/LSFHostClosedFull.md) | Likely Operation |
+| MemoryPressure | 25 | [MemoryPressure.md](missing-runbooks/MemoryPressure.md) | Likely Operation |
+| LicenseDenialsHigh | 17 | [LicenseDenialsHigh.md](missing-runbooks/LicenseDenialsHigh.md) | Likely Operation |
 | JenkinsDiskLow | Not individually extracted | [JenkinsDiskLow.md](missing-runbooks/JenkinsDiskLow.md) | Missing |
 | NFSServerSlow | Not individually extracted | [NFSServerSlow.md](missing-runbooks/NFSServerSlow.md) | Missing |
 | JenkinsQueueBacklog | Not individually extracted | [JenkinsQueueBacklog.md](missing-runbooks/JenkinsQueueBacklog.md) | Missing |
